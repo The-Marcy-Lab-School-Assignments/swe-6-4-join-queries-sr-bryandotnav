@@ -10,7 +10,7 @@ What is the difference between `INNER JOIN` and `LEFT JOIN`? Give a concrete exa
 
 **Your answer:**
 
----
+The difference between `INNER JOIN` and `LEFT JOIN` are that inner join combines rows from two tables where the condition is true, for example if you had a table with baseball teams and another table with results from baseball games and you wanted to know the result of baseball games from a specific team you could have a condition to if the id matches on both tables an inner join would show you the results of a specific teams' games, compared to a left join which returns all rows from the left tables even if the right table has no match, you could use this if you wanted to check if a team even played on a specific date, if it returns null you know that team did not have a game as no score result is available.
 
 ## Question 2
 
@@ -25,7 +25,7 @@ GROUP BY users.user_id;
 
 **Your answer:**
 
----
+This query would return a list of every user and the amount of bookmarks they have regardless if they have any or not due to the `LEFT JOIN` which returns all users
 
 ## Question 3
 
@@ -33,7 +33,7 @@ What is the `pg` library and why can't you write SQL directly in a `.js` file wi
 
 **Your answer:**
 
----
+The pg library acts as a bridge between a node application and postgres, this means that it converts sql into javascript object that the server can actually work with. This is because you cannot write SQL in a .js file because the IDE would not be able to understand it. A connection pool is what manages connection to your postgres and acts as a sort of middleware that uses the host and port and database name to send queries from js to postgres.
 
 ## Question 4
 
@@ -46,4 +46,4 @@ pool.query(`SELECT * FROM users WHERE username = '${username}'`);
 
 **Your answer:**
 
----
+A parameterized query is a parameter that uses a placeholder like $1 instead of the actual value so that the database can handle information safely. The database treats whatever value is in the placeholder as a plain value and can prevent any disruption such as a username that might include input that could even run an SQL query on its own.
