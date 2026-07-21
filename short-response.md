@@ -25,7 +25,7 @@ GROUP BY users.user_id;
 
 **Your answer:**
 
-This query would return a list of every user and the amount of bookmarks they have regardless if they have any or not due to the `LEFT JOIN` which returns all users
+This query would return a list of every user and the amount of bookmarks they have regardless if they have any or not due to the `LEFT JOIN` which returns all users and `LEFT JOIN` preserves every user row even if no bookmarks were to match that would mean that unmatched rows would count as zero and users with zero bookmarks would still appear in the results
 
 ## Question 3
 
@@ -33,7 +33,7 @@ What is the `pg` library and why can't you write SQL directly in a `.js` file wi
 
 **Your answer:**
 
-The pg library acts as a bridge between a node application and postgres, this means that it converts sql into javascript object that the server can actually work with. This is because you cannot write SQL in a .js file because the IDE would not be able to understand it. A connection pool is what manages connection to your postgres and acts as a sort of middleware that uses the host and port and database name to send queries from js to postgres.
+The pg library acts as a bridge between a node application and postgres, this means that it converts sql into javascript object that the server can actually work with. This is because node.js has no built in way to communicate with postgres's wire protocol and thats where pg comes in. A connection pool is what manages connection to your postgres and acts as a sort of middleware that uses the host and port and database name to send queries from js to postgres.
 
 ## Question 4
 
@@ -47,3 +47,7 @@ pool.query(`SELECT * FROM users WHERE username = '${username}'`);
 **Your answer:**
 
 A parameterized query is a parameter that uses a placeholder like $1 instead of the actual value so that the database can handle information safely. The database treats whatever value is in the placeholder as a plain value and can prevent any disruption such as a username that might include input that could even run an SQL query on its own.
+
+```js
+pool.query("SELECT * FROM users WHERE username = $1", [username]);
+```
